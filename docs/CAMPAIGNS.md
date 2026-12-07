@@ -26,6 +26,15 @@ The degradation campaigns perturb synthetic terminal waveforms with controlled
 measurement effects such as noise, quantization, gain/offset errors, window
 length variation, and filtering/delay effects where implemented by the runtime.
 
+## Campaigns of the Three-Phase Paper
+
+The baseline, stress, and degradation campaigns behind the tables and figures
+of the three-phase manuscript are in
+`matlab/legacy/runtime/three_wire_validation/`, and the additional tests of
+its revision are in `scripts/paper1/`.
+[PAPER1_REPRODUCTION.md](PAPER1_REPRODUCTION.md) maps each result to its
+script and describes the residual and acceptance columns of the summaries.
+
 ## Output Files
 
 Campaigns write regenerated outputs under `results/`, typically including:

@@ -72,6 +72,14 @@ spacor.campaigns.run_threewire_degradation()
 
 See [docs/API.md](docs/API.md) and [docs/CAMPAIGNS.md](docs/CAMPAIGNS.md).
 
+## Three-Phase Paper
+
+The scripts that reproduce the tables and figures of the three-phase
+manuscript are in `scripts/paper1/`.
+[docs/PAPER1_REPRODUCTION.md](docs/PAPER1_REPRODUCTION.md) maps each result to
+its script.  The release that corresponds to the revised manuscript is tagged
+`paper1-r1`.
+
 ## Citation
 
 The original single-phase theoretical formulation is described in:
