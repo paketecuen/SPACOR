@@ -6,6 +6,13 @@ function campaign = run_three_wire_geometric_degradation_campaign(mode)
 % delta parallel RLC model:
 %
 %   i_xy = G_xy v_xy + Gamma_xy integral(v_xy) + C_xy dv_xy/dt.
+%
+% The summary reports two separate columns.  RuleAccepted applies the
+% acceptance rule with observable quantities only (coverage >= 0.80,
+% median power residual <= 0.05, median condition number <= the limit).
+% ErrorWithinBand states whether the maximum error with respect to the
+% simulated parameters is at most 5 %; it requires the true values and is
+% not part of the rule.
 
 if nargin < 1 || isempty(mode)
     mode = 'full';
@@ -69,13 +76,18 @@ for d = 1:numel(degradationCases)
         medianCondition = result.summary.Properties.UserData.MedianCondition;
         medianPowerResidual = result.summary.Properties.UserData.MedianPowerResidual;
         medianEquationResidual = result.summary.Properties.UserData.MedianEquationResidual;
-        pass = validCoverage >= 0.80 && maxErr <= 0.05 && ...
-            p90Err <= 0.15 && medianCondition <= config.conditionLimit && ...
+        % Acceptance rule with observable quantities only: coverage,
+        % median power residual (rho_E), and median condition number.
+        ruleAccepted = validCoverage >= 0.80 && ...
+            medianCondition <= config.conditionLimit && ...
             medianPowerResidual <= 0.05;
+        % Accuracy with respect to the simulated parameters.  It is
+        % reported separately and is not part of the rule.
+        errorWithinBand = maxErr <= 0.05;
         summaryRows(end + 1, :) = {caseIndex, degCase.name, ...
             windowCyclesList(wc), degCase.noiseSnrDb, validCoverage, ...
             medianCondition, medianEquationResidual, medianPowerResidual, ...
-            maxErr, p90Err, pass}; %#ok<AGROW>
+            maxErr, p90Err, ruleAccepted, errorWithinBand}; %#ok<AGROW>
         params = result.summary;
         params.CaseIndex = repmat(caseIndex, height(params), 1);
         params.Degradation = repmat(string(degCase.name), height(params), 1);
@@ -95,7 +107,8 @@ end
 summary = cell2table(summaryRows, 'VariableNames', { ...
     'CaseIndex', 'Degradation', 'WindowCycles', 'NoiseSnrDb', ...
     'Coverage', 'MedianCondition', 'MedianEquationResidual', ...
-    'MedianPowerResidual', 'MaxRelativeError', 'P90RelativeError', 'Pass'});
+    'MedianPowerResidual', 'MaxRelativeError', 'P90RelativeError', ...
+    'RuleAccepted', 'ErrorWithinBand'});
 parameters = vertcat(parameterTables{:});
 
 prefix = 'three_wire_geometric_degradation';

@@ -62,7 +62,7 @@ end
 summary = cell2table(rows, 'VariableNames', {'Case', 'Model', 'Scenario', ...
     'NoiseSnrDb', 'Degradation', 'WindowCycles', 'ValidCoverage', ...
     'MedianCondition', 'MedianEquationResidual', 'MedianPowerResidual', ...
-    'MaxRelativeError', 'PassGate'});
+    'MaxRelativeError', 'RuleAccepted', 'ErrorWithinBand'});
 parameters = vertcat(allParameters{:});
 
 writetable(summary, fullfile(config.resultsDir, [outputPrefix '_summary.csv']));
@@ -176,12 +176,15 @@ if isempty(finiteError)
 else
     maxRelError = max(finiteError);
 end
-passGate = userData.ValidCoverage >= 0.80 && maxRelError <= 0.05 && ...
+% Acceptance rule with observable quantities only.  The accuracy with
+% respect to the simulated parameters is reported in a separate column.
+ruleAccepted = userData.ValidCoverage >= 0.80 && ...
     userData.MedianPowerResidual <= 0.05 && userData.MedianCondition <= 1e6;
+errorWithinBand = maxRelError <= 0.05;
 row = {caseName, model, scenario, noiseSnrDb, degradationName, windowCycles, ...
     userData.ValidCoverage, userData.MedianCondition, ...
     userData.MedianEquationResidual, userData.MedianPowerResidual, ...
-    maxRelError, passGate};
+    maxRelError, ruleAccepted, errorWithinBand};
 
 parameterTable = result.summary;
 parameterTable.Case = repmat({caseName}, height(parameterTable), 1);
