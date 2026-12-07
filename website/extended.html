@@ -37,7 +37,7 @@
       Online derivations, symbolic coefficients, reproducibility material, and
       extended figures for the current three-phase identification manuscript.
       This page is maintained as online material under
-      <code>https://spacor.ual.es/</code>.
+      <code>http://spacor.ual.es/</code>.
     </p>
     <div class="actions">
       <a class="button" href="#derivations">Open derivations</a>
@@ -53,14 +53,25 @@
       budget. This online material contains the derivations and additional
       numerical evidence that are useful for auditability, reproduction, and
       reviewer response: three-wire delta-parallel and wye-series geometric
-      derivations, expanded \(s_I\) coefficients, singularity analysis,
-      virtual-neutral interpretation, windowed matrix implementation,
-      energy-admissibility diagnostics, and extra MATLAB figures.
+      derivations, expanded \(s_I\) coefficients, the scope of the direct
+      construction, virtual-neutral interpretation, windowed matrix
+      implementation, energy-admissibility diagnostics, and extra MATLAB
+      figures.
+    </p>
+    <p class="note">
+      Revised in December 2026 together with the revised manuscript. The signs
+      of the wye-series quotients have been corrected, the section on the
+      families that the direct construction does not resolve has been
+      rewritten, and the energy residual is described as a consistency check.
     </p>
     <div class="notice">
       <strong>Code release.</strong> The MATLAB reproduction scripts and
       synthetic campaign generators are available in the public repository:
       <a id="github-repository" href="https://github.com/paketecuen/SPACOR">GitHub MATLAB repository</a>.
+      The release that corresponds to the revised manuscript is tagged
+      <a href="https://github.com/paketecuen/SPACOR/tree/paper1-r1"><code>paper1-r1</code></a>, and
+      <a href="https://github.com/paketecuen/SPACOR/blob/paper1-r1/docs/PAPER1_REPRODUCTION.md">docs/PAPER1_REPRODUCTION.md</a>
+      maps each result of the paper to its script.
     </div>
   </section>
 
@@ -239,14 +250,21 @@
     </p>
     \[
     \begin{aligned}
-      R_a&=\frac{s_{2345}}{s_{1234}},
-      & R_b&=\frac{s_{1345}}{s_{1234}},
-      & R_c&=\frac{s_{2346}}{s_{1234}},\\
+      R_a&=-\frac{s_{2345}}{s_{1234}},
+      & R_b&=-\frac{s_{1345}}{s_{1234}},
+      & R_c&=-\frac{s_{2346}}{s_{1234}},\\
       L_a&=-\frac{s_{1245}}{s_{1234}},
-      & L_b&=\frac{s_{1235}}{s_{1234}},
-      & L_c&=\frac{s_{1246}}{s_{1234}} .
+      & L_b&=-\frac{s_{1235}}{s_{1234}},
+      & L_c&=-\frac{s_{1246}}{s_{1234}} .
     \end{aligned}
     \]
+    <p class="formula-note">
+      Corrected in December 2026. The six quotients carry a negative sign,
+      which follows from the minors of the coefficient matrix of the two
+      line-to-line equations above. Five signs were wrong in the earlier
+      version of this page and of the manuscript. The expanded coefficients
+      below are the minors of the osculating blade and were not affected.
+    </p>
 
     <details>
       <summary>Expanded wye-series \(s_I\) coefficients</summary>
@@ -277,20 +295,33 @@
       </div>
     </details>
 
-    <h3>Structural Singularities</h3>
+    <h3>Families Not Resolved by the Direct Construction</h3>
     <p>
-      A parallel wye family is structurally singular in a three-wire measurement
-      because the required phase-to-neutral voltages are not unique. Adding an
-      arbitrary common-mode function \(u(t)\) to all phase potentials preserves
-      the measured line-to-line voltages but changes the branch voltages of a
-      parallel wye model.
+      The delta parallel and wye series families are those in which every
+      regressor is a terminal quantity, so the model is linear in the
+      parameters. A parallel wye equivalent requires the phase-to-neutral
+      voltages, whereas three-wire measurements provide only their
+      differences. A common-mode term \(u(t)\) added to the three phase
+      potentials leaves the line-to-line voltages unchanged.
     </p>
     <p>
-      A series delta family is structurally singular because the internal branch
-      currents are not uniquely observable. The transformation
-      \((i_{ab},i_{bc},i_{ca})\mapsto(i_{ab}+h,i_{bc}+h,i_{ca}+h)\) preserves
-      the measured terminal currents for any circulating component \(h(t)\),
-      while a series branch law depends on the internal branch current itself.
+      Conversely, a series delta equivalent requires the internal branch
+      currents, and the transformation
+      \((i_{ab},i_{bc},i_{ca})\mapsto(i_{ab}+h,i_{bc}+h,i_{ca}+h)\) leaves
+      the line currents unchanged for any circulating component \(h(t)\).
+    </p>
+    <p>
+      These two freedoms show that the Kirchhoff relations alone do not
+      determine the internal variables, not that the parameters are
+      unidentifiable. Once the constitutive equations are imposed, \(h(t)\)
+      and \(u(t)\) are no longer arbitrary. In a series-\(RL\) delta with
+      constant parameters, each branch current is the response of
+      \(R_k i+L_k i'=v_k\) to a measured voltage, up to a decaying
+      initial-condition term, and the branch admittance can be estimated
+      from the terminal admittance when the excitation contains at least two
+      frequencies. That problem is nonlinear in the parameters and involves
+      unmeasured states. It is outside the direct construction, and no claim
+      of structural non-identifiability is made for these two families.
     </p>
 
     <h3>Virtual-Neutral Interpretation</h3>
@@ -325,10 +356,11 @@
   </section>
 
   <section class="section">
-    <h2 id="energy">Energy-Admissibility Criterion</h2>
+    <h2 id="energy">Energy-Admissibility Check</h2>
     <p>
-      A numerically fitted equivalent is accepted only if it closes the
-      element-level energy balance over the same observation window:
+      After the equivalent is identified, its element-level energy balance is
+      checked against the measured terminal power over the same observation
+      window:
     </p>
     \[
       \rho_E =
@@ -339,10 +371,18 @@
       }.
     \]
     <p>
-      Small \(\rho_E\) means that terminal power can be accounted for as Joule
-      dissipation plus the time derivative of stored electromagnetic energy in
-      the identified elements. Large \(\rho_E\) rejects a candidate even if a
-      least-squares solution exists.
+      A small \(\rho_E\) means that the terminal power is accounted for,
+      within the stated tolerance, as dissipated power plus the time
+      derivative of the energy stored in the elements of the selected
+      equivalent. With constant parameters and branch states reconstructed in
+      the same window, \(\rho_E\) expresses the mismatch of the model in
+      power units and coincides with the terminal-power residual. It is a
+      consistency check, not independent evidence that the parameters are
+      correct. A large \(\rho_E\) indicates that the selected family does
+      not explain part of the measured power. A small one does not exclude a
+      biased estimate: with a coherent delay of 50&nbsp;&mu;s in the current
+      channel, the parameter error is about 37% while \(\rho_E\) remains
+      near 1%.
     </p>
   </section>
 
@@ -388,22 +428,22 @@
 
     <figure class="figure-block">
       <img src="assets/figures/fig_supp_case_diagnostic_summary.png" alt="Diagnostic summary">
-      <figcaption>Summary diagnostics: median condition number, terminal power residual, and energy residual.</figcaption>
+      <figcaption>Summary diagnostics: median condition number, L<sub>2</sub> power residual, and integrated energy mismatch.</figcaption>
     </figure>
 
     <figure class="figure-block">
       <img src="assets/figures/fig_supp_window_diagnostics_9cases.png" alt="Window diagnostics">
-      <figcaption>Window-by-window diagnostics across the observation horizon.</figcaption>
+      <figcaption>Window-by-window diagnostics across the observation horizon: condition number, L<sub>2</sub> power residual, and integrated energy mismatch.</figcaption>
     </figure>
 
     <figure class="figure-block">
       <img src="assets/figures/fig_supp_degradation_heatmaps.png" alt="Degradation heat maps">
-      <figcaption>Measurement-chain degradation heat maps for the three-wire delta parallel RLC stress test.</figcaption>
+      <figcaption>Measurement-chain degradation heat maps for the three-wire delta parallel RLC load: 90th percentile of the parameter error, median condition number, acceptance by the observable rule, and maximum error within 5%. The rule does not use the simulated values.</figcaption>
     </figure>
 
     <figure class="figure-block">
       <img src="assets/figures/fig_supp_degradation_parameter_cloud.png" alt="Degradation parameter cloud">
-      <figcaption>Parameter clouds under measurement-chain degradations.</figcaption>
+      <figcaption>Element-level errors for all window lengths under measurement-chain degradations. The errors of the clean case are below the lower limit of the axis.</figcaption>
     </figure>
 
     <figure class="figure-block">

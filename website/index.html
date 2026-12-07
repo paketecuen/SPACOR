@@ -69,9 +69,10 @@
         <article class="panel">
           <h3>Energy admissibility</h3>
           <p>
-            A numerical fit is not enough. The recovered elements must close the
-            terminal energy balance implied by resistors, inductors, and
-            capacitors.
+            The recovered elements are checked against the terminal energy
+            balance implied by resistors, inductors, and capacitors, within a
+            stated tolerance. This is a consistency check, not independent
+            evidence that the parameters are correct.
           </p>
         </article>
       </div>
@@ -139,6 +140,14 @@ run_public_smoke
 % Example campaigns
 spacor.campaigns.run_threewire_quick()
 spacor.campaigns.run_threewire_degradation()</code></pre>
+      <p>
+        The scripts that reproduce the tables and figures of the three-phase
+        paper are in <code>scripts/paper1/</code>, and
+        <a href="https://github.com/paketecuen/SPACOR/blob/paper1-r1/docs/PAPER1_REPRODUCTION.md">docs/PAPER1_REPRODUCTION.md</a>
+        maps each result to its script. The release that corresponds to the
+        revised manuscript is tagged
+        <a href="https://github.com/paketecuen/SPACOR/tree/paper1-r1"><code>paper1-r1</code></a>.
+      </p>
       <p class="note">
         The real-data release policy is conservative: no private measurement
         data are shipped until consent, metadata, licensing, and integrity
@@ -150,9 +159,9 @@ spacor.campaigns.run_threewire_degradation()</code></pre>
       <h2>Papers and citation</h2>
       <p>
         The theoretical single-phase formulation was published in IEEE
-        Transactions on Power Delivery in 2021. A three-phase identification
-        manuscript is under preparation and uses this website as public extended
-        material.
+        Transactions on Power Delivery in 2021, and its experimental
+        verification in 2025. A three-phase identification manuscript is under
+        review and uses this website as public extended material.
       </p>
       <pre class="code"><code>@article{montoya2021spacor,
   author  = {Montoya, Francisco G. and De Leon, Francisco and Arrabal-Campos, Francisco M. and Alcayde, Alfredo},

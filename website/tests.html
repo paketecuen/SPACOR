@@ -42,11 +42,20 @@
       <h2>What These Tests Are For</h2>
       <p>
         The objective is not to claim that every record identifies every
-        equivalent. The objective is sharper: when the time trajectory is
-        informative, passive, Kirchhoff-consistent, and energetically
-        admissible, the method recovers the selected load-equivalent parameters;
-        when one of those conditions fails, the diagnostics should make the
-        failure visible.
+        equivalent. When the record is sufficiently rich and the load belongs
+        to the selected family, the method recovers the parameters of the
+        equivalent. In the tests reported in the paper and on this page, the
+        rank, the positivity of the estimates, and the residuals indicate
+        single-frequency excitation, a harmonic outside the basis, and a
+        switched load. A coherent delay between the voltage and current
+        channels is not indicated. It biases the parameters while the
+        residuals remain small, and it has to be removed by calibration.
+      </p>
+      <p class="note">
+        Revised in December 2026 together with the revised manuscript. The
+        acceptance rule of the degradation study is now stated with observable
+        quantities only, and the accuracy with respect to the simulated values
+        is reported separately.
       </p>
       <div class="grid">
         <article class="panel">
@@ -55,11 +64,11 @@
         </article>
         <article class="panel">
           <h3>Measurement chain</h3>
-          <p>Noise, quantization, gain mismatch, filtering windows, and current delay are treated as stress cases.</p>
+          <p>Noise, quantization, gain mismatch, window length, and current delay are treated as stress cases.</p>
         </article>
         <article class="panel">
-          <h3>Physical acceptance</h3>
-          <p>Residuals and energy-admissibility checks prevent a numerical fit from being mistaken for a physical equivalent.</p>
+          <h3>Consistency checks</h3>
+          <p>Rank, conditioning, positivity, and the power residual indicate whether the record supports the selected equivalent. The energy residual is a consistency check, not independent evidence that the parameters are correct.</p>
         </article>
       </div>
     </section>
@@ -82,23 +91,38 @@
               <th>Selected equivalent</th>
               <th>Coverage</th>
               <th>Median condition</th>
-              <th>Energy residual</th>
+              <th>L<sub>2</sub> power residual</th>
+              <th>Integrated energy mismatch</th>
               <th>Mean parameter error</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>D-GL balanced</td><td>Delta parallel GL</td><td>Delta balanced GL</td><td>100%</td><td>1.02</td><td>1.17e-6</td><td>0</td></tr>
-            <tr><td>D-GL unbalanced</td><td>Delta parallel GL</td><td>Delta full unbalanced GL</td><td>100%</td><td>24.07</td><td>2.22e-6</td><td>6.48e-16</td></tr>
-            <tr><td>D-GLC + noise</td><td>Delta parallel GLC</td><td>Delta full unbalanced GLC</td><td>100%</td><td>31.86</td><td>9.17e-6</td><td>8.03e-5</td></tr>
-            <tr><td>Y-RL balanced</td><td>Wye series RL</td><td>Wye balanced RL</td><td>100%</td><td>1.02</td><td>4.06e-5</td><td>1.22e-15</td></tr>
-            <tr><td>Y-RLC unbalanced</td><td>Wye series RLC</td><td>Wye full unbalanced RLC</td><td>100%</td><td>32.48</td><td>3.42e-5</td><td>6.77e-15</td></tr>
-            <tr><td>Y-RLC + noise</td><td>Wye series RLC</td><td>Wye full unbalanced RLC</td><td>100%</td><td>32.48</td><td>3.79e-5</td><td>3.41e-4</td></tr>
-            <tr><td>D-GLC extreme</td><td>Delta parallel GLC</td><td>Delta full unbalanced GLC</td><td>100%</td><td>31.86</td><td>4.85e-6</td><td>1.25e-14</td></tr>
-            <tr><td>D-GLC fundamental</td><td>Delta parallel GLC</td><td>Reduced delta GL pair</td><td>100%</td><td>1.45</td><td>5.69e-7</td><td><span class="tag warn">not full RLC</span></td></tr>
-            <tr><td>D-GLC + 60 dB noise</td><td>Delta parallel GLC</td><td>Delta full unbalanced GLC</td><td>100%</td><td>31.86</td><td>2.57e-5</td><td>5.03e-4</td></tr>
+            <tr><td>D-GL balanced</td><td>Delta parallel GL</td><td>Delta balanced GL</td><td>100%</td><td>1.02</td><td>6.42e-16</td><td>1.17e-6</td><td>0</td></tr>
+            <tr><td>D-GL unbalanced</td><td>Delta parallel GL</td><td>Delta full unbalanced GL</td><td>100%</td><td>24.07</td><td>5.86e-16</td><td>2.22e-6</td><td>6.48e-16</td></tr>
+            <tr><td>D-GLC + noise</td><td>Delta parallel GLC</td><td>Delta full unbalanced GLC</td><td>100%</td><td>31.86</td><td>4.26e-4</td><td>9.17e-6</td><td>8.03e-5</td></tr>
+            <tr><td>Y-RL balanced</td><td>Wye series RL</td><td>Wye balanced RL</td><td>100%</td><td>1.02</td><td>1.58e-14</td><td>4.06e-5</td><td>1.22e-15</td></tr>
+            <tr><td>Y-RLC unbalanced</td><td>Wye series RLC</td><td>Wye full unbalanced RLC</td><td>100%</td><td>32.48</td><td>1.28e-14</td><td>3.42e-5</td><td>6.77e-15</td></tr>
+            <tr><td>Y-RLC + noise</td><td>Wye series RLC</td><td>Wye full unbalanced RLC</td><td>100%</td><td>32.48</td><td>1.59e-3</td><td>3.79e-5</td><td>3.41e-4</td></tr>
+            <tr><td>D-GLC extreme</td><td>Delta parallel GLC</td><td>Delta full unbalanced GLC</td><td>100%</td><td>31.86</td><td>4.90e-15</td><td>4.85e-6</td><td>1.25e-14</td></tr>
+            <tr><td>D-GLC fundamental</td><td>Delta parallel GLC</td><td>Reduced delta GL pair</td><td>100%</td><td>1.45</td><td>5.37e-16</td><td>5.69e-7</td><td><span class="tag warn">not full RLC</span></td></tr>
+            <tr><td>D-GLC + 60 dB noise</td><td>Delta parallel GLC</td><td>Delta full unbalanced GLC</td><td>100%</td><td>31.86</td><td>1.35e-3</td><td>2.57e-5</td><td>5.03e-4</td></tr>
           </tbody>
         </table>
       </div>
+
+      <p>
+        The two residual columns are different quantities. The
+        L<sub>2</sub> power residual is the norm of the difference between the
+        measured terminal power and the terminal power of the identified
+        elements, divided by the norm of the measured power. It is the form of
+        the energy residual defined in the paper. The integrated energy
+        mismatch compares the energy delivered at the terminals over the
+        window with the dissipated energy plus the change of the stored
+        energy, and deviations of opposite sign cancel in it. The adaptive
+        selector of this nine-case study uses both, together with the equation
+        residual. The integrated mismatch is not used in the tables of the
+        paper, in its degradation study, or in its acceptance rule.
+      </p>
 
       <div class="figure-grid">
         <figure class="figure-block wide">
@@ -111,7 +135,7 @@
         </figure>
         <figure class="figure-block">
           <img src="assets/figures/fig_supp_case_diagnostic_summary.png" alt="Diagnostic summary across nine cases.">
-          <figcaption>Conditioning, terminal-power residual, and energy-residual diagnostics.</figcaption>
+          <figcaption>Conditioning, L<sub>2</sub> power residual, and integrated energy mismatch.</figcaption>
         </figure>
       </div>
     </section>
@@ -119,42 +143,60 @@
     <section class="section">
       <h2>Measurement-Chain Stress Tests</h2>
       <p>
-        A delta parallel RLC stress case was evaluated under several
-        measurement-chain degradations and four window lengths. Short
-        quarter-cycle windows are intentionally severe and often fail under
-        noise or quantization. Longer windows recover the parameters under
-        noise, quantization, and gain mismatch, while coherent current delay is
-        correctly reported as physically inconsistent.
+        A delta parallel RLC load was evaluated under seven measurement-chain
+        conditions and four window lengths. Each configuration is assessed in
+        two separate ways. The first is a rule stated with observable
+        quantities only: a coverage of at least 80%, a median power residual
+        of at most 5%, and a median condition number within the limit of
+        10<sup>8</sup>. The coverage is the fraction of windows with full
+        numerical rank, a condition number within the limit, and positive
+        parameters. The second is the maximum parameter error with respect to
+        the simulated values, which is not available for an unknown load.
+      </p>
+      <p>
+        With windows of 0.5 to 2 cycles, the rule accepts the 21
+        configurations. The maximum error is below 1.4% in the 15
+        configurations without delay and about 37% in the six configurations
+        with a delay of 50&nbsp;&mu;s in the current channel, for which the
+        power residual is 1.3%. This is the value obtained with 40 dB noise
+        and no delay. The diagnostics therefore do not detect a coherent delay
+        of this size, and the delay has to be removed by calibration. With
+        quarter-cycle windows, the rule rejects the four configurations with
+        noise or quantization, in which between 0.3% and 20% of the windows
+        are valid.
+        It accepts the configuration with delay only, in which the error is
+        48%.
       </p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Degradation</th>
-              <th>Window lengths</th>
-              <th>Observed behavior</th>
-              <th>Interpretation</th>
+              <th>Condition</th>
+              <th>Observable rule, 0.25 cycles</th>
+              <th>Observable rule, 0.5&ndash;2 cycles</th>
+              <th>Maximum parameter error, 0.5&ndash;2 cycles</th>
+              <th>Median power residual, 0.5&ndash;2 cycles</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Clean</td><td>0.25, 0.5, 1, 2 cycles</td><td><span class="tag">pass</span> all windows</td><td>Baseline numerical recovery.</td></tr>
-            <tr><td>60 dB noise</td><td>0.25 cycles fails; 0.5-2 cycles pass</td><td>Longer windows keep max relative error below 7.5e-4.</td><td>Noise is handled when the window contains enough information.</td></tr>
-            <tr><td>40 dB noise</td><td>0.25 cycles fails; 0.5-2 cycles pass</td><td>Longer windows keep max relative error near 1e-2.</td><td>Strong noise degrades accuracy but remains usable with sufficient window length.</td></tr>
-            <tr><td>Gain mismatch</td><td>0.25, 0.5, 1, 2 cycles</td><td><span class="tag">pass</span> all windows; max error about 1.4e-2.</td><td>Small sensor gain errors appear as bounded parameter bias.</td></tr>
-            <tr><td>12-bit quantization</td><td>0.25 cycles fails; 0.5-2 cycles pass</td><td>Longer windows keep max relative error below 1.9e-3.</td><td>Quantization is manageable when enough samples are available.</td></tr>
-            <tr><td>50 microsecond current delay</td><td>0.25, 0.5, 1, 2 cycles</td><td><span class="tag stop">reject</span> all windows.</td><td>The method exposes synchronization error rather than hiding it in a false equivalent.</td></tr>
-            <tr><td>Delay plus 60 dB noise</td><td>0.25, 0.5, 1, 2 cycles</td><td><span class="tag stop">reject</span> all windows.</td><td>Coherent time alignment dominates the error budget.</td></tr>
+            <tr><td>Clean</td><td><span class="tag">accept</span></td><td><span class="tag">accept</span></td><td>below 1e-13</td><td>below 1e-14</td></tr>
+            <tr><td>60 dB noise</td><td><span class="tag stop">reject</span> coverage 0.3%</td><td><span class="tag">accept</span></td><td>below 0.08%</td><td>0.13%&ndash;0.15%</td></tr>
+            <tr><td>40 dB noise</td><td><span class="tag stop">reject</span> coverage 0.3%</td><td><span class="tag">accept</span></td><td>0.9%&ndash;1.1%</td><td>1.3%&ndash;1.5%</td></tr>
+            <tr><td>Gain mismatch</td><td><span class="tag">accept</span></td><td><span class="tag">accept</span></td><td>1.4%</td><td>0.13%</td></tr>
+            <tr><td>12-bit quantization</td><td><span class="tag stop">reject</span> coverage 20%</td><td><span class="tag">accept</span></td><td>0.15%&ndash;0.18%</td><td>0.02%&ndash;0.03%</td></tr>
+            <tr><td>50&nbsp;&mu;s current delay</td><td><span class="tag">accept</span></td><td><span class="tag">accept</span></td><td><span class="tag warn">37%</span></td><td>1.3%</td></tr>
+            <tr><td>Delay plus 60 dB noise</td><td><span class="tag stop">reject</span> coverage 0.5%</td><td><span class="tag">accept</span></td><td><span class="tag warn">37%</span></td><td>1.3%</td></tr>
           </tbody>
         </table>
       </div>
       <div class="figure-grid">
         <figure class="figure-block">
           <img src="assets/figures/fig_supp_degradation_heatmaps.png" alt="Heatmaps for measurement-chain degradation stress tests.">
-          <figcaption>Heatmaps for degradation and window-length combinations.</figcaption>
+          <figcaption>Heat maps for the combinations of condition and window length: 90th percentile of the parameter error, median condition number, acceptance by the observable rule, and maximum error within 5%.</figcaption>
         </figure>
         <figure class="figure-block">
           <img src="assets/figures/fig_supp_degradation_parameter_cloud.png" alt="Parameter cloud under measurement degradations.">
-          <figcaption>Parameter cloud under measurement-chain degradations.</figcaption>
+          <figcaption>Element-level errors for all window lengths under measurement-chain degradations. The errors of the clean case are below the lower limit of the axis.</figcaption>
         </figure>
       </div>
     </section>
@@ -162,33 +204,39 @@
     <section class="section">
       <h2>Short Human-Readable Records</h2>
       <p>
-        These plots show four aligned panels over short records: terminal
-        voltages, terminal currents, recovered physical parameters, and
-        diagnostics. They are deliberately not compressed into the paper because
-        their value is visual inspection.
+        These plots show four aligned panels over short records: the terminal
+        waveforms and the recovered resistances, inductances, and capacitances
+        relative to the simulated values. They are not included in the paper
+        because their value is visual inspection.
       </p>
       <div class="figure-grid">
         <figure class="figure-block">
           <img src="assets/figures/fig_supp_human_D_GLC_noise_4x1.png" alt="Noisy delta parallel RLC test.">
-          <figcaption>Noisy delta parallel RLC test.</figcaption>
+          <figcaption>Delta parallel RLC load with 70 dB noise.</figcaption>
         </figure>
         <figure class="figure-block">
           <img src="assets/figures/fig_supp_human_Y_RLC_noise_4x1.png" alt="Noisy wye series RLC test.">
-          <figcaption>Noisy wye series RLC test.</figcaption>
-        </figure>
-        <figure class="figure-block wide">
-          <img src="assets/figures/fig_supp_human_D_GL_switch_4x1.png" alt="Switched delta GL test.">
-          <figcaption>Switched delta GL test with thyristor-like behavior.</figcaption>
+          <figcaption>Wye series RLC load with 70 dB noise.</figcaption>
         </figure>
       </div>
+      <p>
+        Switched loads are not represented by the constant-parameter families.
+        For a delta of resistors with a TRIAC in each branch and a firing
+        angle of 60&deg;, no window of 0.5 to 2 cycles is admissible, since
+        the power residual is 20%. With windows of 1&nbsp;ms, the conductance
+        of each branch is recovered in the windows without a change of state.
+        This test is described in the Discussion of the paper and is
+        reproduced by <code>scripts/paper1/r1_switched_resistive_load.m</code>.
+      </p>
     </section>
 
     <section class="section">
       <h2>Window-Level Audit</h2>
       <p>
         The full window-diagnostic file contains 2637 synthetic windows. Each
-        row records the selected model, rank, condition number, power residual,
-        energy residual, passivity, and adequacy flag. This table is intended
+        row records the selected model, rank, condition number, L<sub>2</sub>
+        power residual, integrated energy mismatch, passivity, and adequacy
+        flag. This table is intended
         for reviewers and readers who want to audit the behavior window by
         window rather than only through a final figure.
       </p>
@@ -208,9 +256,22 @@
         <a class="download" href="assets/data/case_summary.csv"><strong>case_summary.csv</strong><br>Nine-case model-selection and residual summary.</a>
         <a class="download" href="assets/data/parameter_recovery.csv"><strong>parameter_recovery.csv</strong><br>Truth, median estimates, quartiles, and normalized recovery.</a>
         <a class="download" href="assets/data/window_diagnostics.csv"><strong>window_diagnostics.csv</strong><br>Window-by-window rank, condition, residual, passive, and adequate flags.</a>
-        <a class="download" href="assets/data/degradation_stress_delta_parallel_rlc_summary.csv"><strong>degradation_stress_delta_parallel_rlc_summary.csv</strong><br>Stress-test summary by degradation and window length.</a>
+        <a class="download" href="assets/data/degradation_stress_delta_parallel_rlc_summary.csv"><strong>degradation_stress_delta_parallel_rlc_summary.csv</strong><br>Degradation-study summary by condition and window length, with the observable rule and the accuracy in separate columns.</a>
         <a class="download" href="assets/data/degradation_stress_delta_parallel_rlc_parameters.csv"><strong>degradation_stress_delta_parallel_rlc_parameters.csv</strong><br>Parameter estimates and errors for degradation stress tests.</a>
       </div>
+      <p class="note">
+        In the nine-case files, the columns <code>PowerResidual</code> and
+        <code>MedianPowerResidual</code> contain the L<sub>2</sub> power
+        residual, and the columns <code>EnergyResidual</code> and
+        <code>MedianEnergyResidual</code> contain the integrated energy
+        mismatch. In the degradation summary,
+        <code>RuleAccepted</code> applies the observable rule and
+        <code>ErrorWithinBand</code> states whether the maximum error with
+        respect to the simulated values is within 5%. The files and the
+        figures of this page are regenerated by the scripts listed in
+        <a href="https://github.com/paketecuen/SPACOR/blob/paper1-r1/docs/PAPER1_REPRODUCTION.md">docs/PAPER1_REPRODUCTION.md</a>
+        (release <code>paper1-r1</code>).
+      </p>
     </section>
   </main>
 
